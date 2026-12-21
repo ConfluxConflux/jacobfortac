@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jacob for TAC Team</title>
+<style>
+@font-face { font-family: "Alegreya"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/alegreya.woff2) format("woff2"); }
+@font-face { font-family: "Alegreya"; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/alegreya-italic.woff2) format("woff2"); }
+@font-face { font-family: "Courier Prime"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/courier-prime.woff2) format("woff2"); }
+:root {
+  --paper: #f7f5f0; --card: #fbfaf7; --tile: #ece8f4; --ink: #1d1b24; --muted: #6a6574;
+  --rule: #ddd8ce; --accent: #3a2d8f; --mark: #d9ec7a;
+  --serif: "Alegreya", Georgia, serif; --mono: "Courier Prime", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #15131c; --card: #1b1924; --tile: #25213a; --ink: #ebe8f1; --muted: #9b96a6;
+          --rule: #2f2b3b; --accent: #b3a8ff; --mark: #5a6620; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 19px/1.55 var(--serif); }
+a { color: var(--accent); text-underline-offset: 2px; }
+main { max-width: 720px; margin: 0 auto; padding: 56px 22px 32px; }
+
+/* lock screen */
+#lock { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 22px; }
+#lock form { width: 100%; max-width: 360px; text-align: center; }
+#lock h1 { margin: 0 0 22px; }
+#lock input { width: 100%; font: 18px var(--mono); padding: 12px 14px; border: 1px solid var(--rule);
+  border-radius: 8px; background: var(--card); color: var(--ink); text-align: center; }
+#lock input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+#lock button { margin-top: 12px; width: 100%; font: 16px var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  padding: 11px; border: 0; border-radius: 8px; background: var(--accent); color: var(--paper); cursor: pointer; }
+.shake { animation: shake .35s; }
+@keyframes shake { 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
+
+h1 { font-size: 2.6rem; line-height: 1.1; margin: 0 0 18px; letter-spacing: -.01em; }
+h1 .mark, h1 mark { background: linear-gradient(transparent 55%, var(--mark) 55%); color: inherit; }
+header::after { content: ""; display: block; clear: both; }
+figure.me { float: right; width: 150px; margin: 4px 0 12px 24px; text-align: center; }
+figure.me img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; display: block; }
+figure.me figcaption { font: .72rem var(--mono); margin-top: 8px; }
+.lede { font-size: 1.15rem; margin: 0 0 8px; }
+section { margin-top: 44px; }
+h2 { font: 400 .82rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
+  margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+section > p { margin: 0 0 12px; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { list-style: none; cursor: pointer; padding: 12px 0 12px 30px; position: relative; font-weight: 600; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; position: absolute; left: 4px; top: 11px; font: 400 1.2rem/1.3 var(--mono); color: var(--accent);
+  transition: transform .15s; }
+details[open] > summary::before { content: "–"; }
+summary:hover { color: var(--accent); }
+details:not(.sec) > ul, details:not(.sec) > p { margin: 0 0 16px 30px; }
+details:not(.sec) > ul { padding-left: 18px; }
+details li { margin: 0 0 8px; }
+
+ul.plain { list-style: none; padding: 0; margin: 0; }
+ul.plain li { padding: 6px 0 6px 30px; position: relative; }
+ul.plain > li::before { content: "•"; position: absolute; left: 7px; color: var(--accent); }
+ul.plain li ul { margin: 6px 0 0; padding-left: 18px; }
+ul.plain li li { border: 0; padding: 0; margin: 0; }
+ul.plain li li::before { content: none; }
+
+li.has-dialogue > p { margin: 0 0 8px; }
+.dialogue { background: var(--tile); border-radius: 10px; padding: 12px 16px; margin: 4px 0 4px; }
+.dialogue p { margin: 6px 0; }
+.dialogue .who { font: .8rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-right: 4px; }
+
+footer { margin: 56px 0 0; padding: 28px 0 16px; font: .85rem var(--mono); color: var(--muted); text-align: center; }
+footer a { color: var(--muted); }
+
+/* collapsible section headings */
+details.sec { border-bottom: 0; margin-top: 44px; }
+details.sec > summary { padding: 0; font-weight: 400; }
+details.sec > summary::before { content: none; }
+details.sec > summary h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+details.sec > summary h2::after { content: "–"; font-size: 1.1rem; }
+details.sec:not([open]) > summary h2::after { content: "+"; }
+details.sec:not([open]) > summary h2 { margin-bottom: 0; }
+details.sec > p { margin: 0 0 12px; }
+details.sec > p.after { margin-top: 14px; }
+details.sec > ul { margin: 0; padding-left: 0; }
+
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  main { padding-top: 36px; }
+  h1 { font-size: 2.1rem; }
+  figure.me { width: 96px; margin-left: 14px; }
+  figure.me img { width: 96px; height: 96px; }
+  figure.me figcaption { font-size: .6rem; }
+  details:not(.sec) > ul, details:not(.sec) > p { margin-left: 8px; }
+}
+</style>
+</head>
+<body>
+<div id="lock">
+  <form id="f" autocomplete="off">
+    <h1>Jacob for TAC Team</h1>
+    <input id="pw" type="password" placeholder="Password" autocapitalize="none" autocorrect="off" spellcheck="false" autofocus>
+    <button type="submit">Enter</button>
+  </form>
+</div>
+<main id="site" hidden></main>
+<script>
+const P = /*PAYLOAD*/null;
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const norm = s => s.trim().toLowerCase().replace(/\s+/g, " ");
+async function unlock(pw) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(norm(pw)), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(P.salt), iterations: P.iter, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(P.iv) }, key, b64(P.ct));
+  return new TextDecoder().decode(pt);
+}
+function show(html, pw) {
+  const site = document.getElementById("site");
+  site.innerHTML = html; site.hidden = false;
+  // "on Tuesday" through Sun 12/20 (Pacific), "tomorrow" from Mon 12/21 on
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
+  // Berman staffer meeting: Mon 12/21, 10am Pacific
+  const hour = +new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", hourCycle: "h23" }).format(new Date());
+  const berman = today < "2026-12-21" ? "am meeting with a Marc Berman staffer tomorrow morning (online at 10am)"
+    : today === "2026-12-21" ? (hour < 11 ? "am meeting with a Marc Berman staffer this morning (online at 10am)" : "met with a Marc Berman staffer this morning (online at 10am)")
+    : "met with a Marc Berman staffer on Monday 12/21";
+  site.querySelectorAll("[data-berman]").forEach(el => { el.textContent = berman; });
+  site.querySelectorAll("[data-start-day]").forEach(el => { el.textContent = today <= "2026-12-20" ? "on Tuesday" : "tomorrow"; });
+  document.getElementById("lock").remove();
+  try { sessionStorage.setItem("tacpw", pw); } catch (e) {}
+}
+document.getElementById("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const input = document.getElementById("pw");
+  try { show(await unlock(input.value), input.value); }
+  catch (err) {
+    const f = e.target; f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake");
+    input.select();
+  }
+});
+(async () => {
+  const saved = (() => { try { return sessionStorage.getItem("tacpw"); } catch (e) { return null; } })();
+  if (saved) { try { show(await unlock(saved), saved); } catch (e) {} }
+})();
+</script>
+</body>
+</html>
